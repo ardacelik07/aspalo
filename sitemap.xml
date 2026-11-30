@@ -36,7 +36,22 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aspalo.com/gizlilik/</loc>
+    <loc>https://aspalo.com/kvkk/aydinlatma-metni/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aspalo.com/kvkk/iletisim-formu-aydinlatma-metni/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aspalo.com/kvkk/basvuru-formu/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aspalo.com/kvkk/ticari-elektronik-ileti-acik-riza-metni/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

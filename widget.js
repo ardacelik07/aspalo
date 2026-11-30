@@ -43,6 +43,11 @@
         adaCallActive = false;
     }
 
+    function localIcon(name) {
+        var origin = (typeof location !== "undefined" && location.origin) ? location.origin : "";
+        return origin + "/images/icons/" + name + ".svg";
+    }
+
     function buildVapiButtonConfig() {
         return {
             position: "bottom-right",
@@ -54,21 +59,21 @@
                 type: "pill",
                 title: t("vapi_idle_title"),
                 subtitle: t("vapi_idle_sub"),
-                icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone.svg"
+                icon: localIcon("phone")
             },
             loading: {
                 color: "rgb(90, 80, 70)",
                 type: "pill",
                 title: t("vapi_load_title"),
                 subtitle: t("vapi_load_sub"),
-                icon: "https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg"
+                icon: localIcon("loader-2")
             },
             active: {
                 color: "rgb(198, 93, 46)",
                 type: "pill",
                 title: t("vapi_active_title"),
                 subtitle: t("vapi_active_sub"),
-                icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg"
+                icon: localIcon("phone-off")
             }
         };
     }
@@ -147,31 +152,79 @@
         return false;
     }
 
-    window.startVapiCall = function () {
-        if (findAndClickVapiButton()) return;
-        var attempts = 0;
-        var iv = setInterval(function () {
-            if (findAndClickVapiButton()) { clearInterval(iv); return; }
-            if (++attempts >= 25) clearInterval(iv);
-        }, 300);
-    };
+    var vapiLoadState = "idle"; // idle | loading | ready | error
+    var vapiReadyCallbacks = [];
 
-    (function (d, tag) {
-        var g = d.createElement(tag), s = d.getElementsByTagName(tag)[0];
-        g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
-        g.defer = true;
-        g.async = true;
-        s.parentNode.insertBefore(g, s);
-        g.onload = function () {
-            buttonConfig = buildVapiButtonConfig();
-            vapiInstance = initVapiWidget(buttonConfig);
-            window.vapiInstance = vapiInstance;
+    function onVapiReady(cb) {
+        if (vapiInstance) {
+            cb(vapiInstance);
+            return;
+        }
+        vapiReadyCallbacks.push(cb);
+        ensureVapiLoaded();
+    }
+
+    function flushVapiReady(instance) {
+        var cbs = vapiReadyCallbacks.slice();
+        vapiReadyCallbacks = [];
+        cbs.forEach(function (cb) {
+            try { cb(instance); } catch (e) { console.error(e); }
+        });
+    }
+
+    function finishVapiInit() {
+        buttonConfig = buildVapiButtonConfig();
+        vapiInstance = initVapiWidget(buttonConfig);
+        window.vapiInstance = vapiInstance;
+        if (vapiInstance) {
             wireLiveDemoEvents(vapiInstance);
             hideVapiLauncher();
             setTimeout(hideVapiLauncher, 400);
             setTimeout(hideVapiLauncher, 1200);
+            vapiLoadState = "ready";
+            flushVapiReady(vapiInstance);
+        } else {
+            vapiLoadState = "error";
+            flushVapiReady(null);
+        }
+    }
+
+    function ensureVapiLoaded() {
+        if (vapiInstance) {
+            flushVapiReady(vapiInstance);
+            return;
+        }
+        if (vapiLoadState === "loading") return;
+        if (window.vapiSDK && typeof window.vapiSDK.run === "function") {
+            finishVapiInit();
+            return;
+        }
+        vapiLoadState = "loading";
+        var g = document.createElement("script");
+        g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+        g.async = true;
+        g.onload = function () {
+            finishVapiInit();
         };
-    })(document, "script");
+        g.onerror = function () {
+            vapiLoadState = "error";
+            console.error("Vapi script failed to load");
+            flushVapiReady(null);
+        };
+        document.head.appendChild(g);
+    }
+
+    window.startVapiCall = function () {
+        onVapiReady(function () {
+            if (findAndClickVapiButton()) return;
+            if (startAdaCall()) return;
+            var attempts = 0;
+            var iv = setInterval(function () {
+                if (findAndClickVapiButton() || startAdaCall()) { clearInterval(iv); return; }
+                if (++attempts >= 25) clearInterval(iv);
+            }, 300);
+        });
+    };
 
     var liveDemoTimerIv = null;
     var liveDemoSeconds = 0;
@@ -307,10 +360,16 @@
         var startBtn = document.getElementById("live-demo-start-btn");
         if (startBtn) {
             startBtn.addEventListener("click", function () {
-                if (!vapiInstance) { console.error("Vapi not ready yet"); return; }
                 ldShowState("connecting");
-                wireLiveDemoEvents(vapiInstance);
-                if (!startAdaCall()) ldShowState("idle");
+                onVapiReady(function (instance) {
+                    if (!instance) {
+                        console.error("Vapi not ready yet");
+                        ldShowState("idle");
+                        return;
+                    }
+                    wireLiveDemoEvents(instance);
+                    if (!startAdaCall()) ldShowState("idle");
+                });
             });
         }
         var endBtn = document.getElementById("live-demo-end-btn");
@@ -329,8 +388,13 @@
             if (!btn) return;
             e.preventDefault();
             e.stopPropagation();
-            if (adaCallActive) stopAdaCall();
-            else startAdaCall();
+            if (adaCallActive) {
+                stopAdaCall();
+                return;
+            }
+            onVapiReady(function () {
+                startAdaCall();
+            });
         }, true);
     }
 

@@ -254,9 +254,18 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('name', payload.name);
         formData.append('email', payload.email);
         formData.append('company', payload.company || '');
+        formData.append('phone', payload.phone || '');
         formData.append('date', payload.date);
         formData.append('time', payload.time);
+        formData.append('source', 'demo_booking');
         formData.append('_subject', i18n('form_subject') + payload.name);
+        if (window.AspaloLegalConsent) {
+            window.AspaloLegalConsent.appendConsentFields(formData, 'demo', {
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone || ''
+            });
+        }
         return fetch('https://formspree.io/f/' + config.formspreeId, {
             method: 'POST',
             body: formData,
@@ -301,6 +310,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     alert(i18n('form_err_phone'));
                     return;
                 }
+                if (window.AspaloLegalConsent && !window.AspaloLegalConsent.validateNotice('demo')) {
+                    return;
+                }
                 var dateStr = '';
                 if (selectedDate) {
                     var m = monthNames();
@@ -319,6 +331,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (emailEl) emailEl.value = '';
                         if (companyEl) companyEl.value = '';
                         if (phoneEl) phoneEl.value = '';
+                        if (window.AspaloLegalConsent) window.AspaloLegalConsent.resetConsent('demo');
                         formInner.style.display = 'none';
                         selectedDate = null;
                         selectedTime = null;
