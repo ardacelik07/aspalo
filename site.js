@@ -36,7 +36,7 @@
             + '<div class="form-group"><label for="demo-email" data-i18n="form_email">E-posta *</label><input type="email" id="demo-email" name="email" required autocomplete="email" data-i18n-placeholder="form_email_ph"></div>'
             + '<div class="form-group"><label for="demo-company" data-i18n="form_company">Şirket adı</label><input type="text" id="demo-company" name="company" autocomplete="organization" data-i18n-placeholder="form_company_ph"></div>'
             + '<div class="form-group"><label for="demo-phone" data-i18n="form_phone">Telefon numarası</label><input type="tel" id="demo-phone" name="phone" autocomplete="tel" data-i18n-placeholder="form_phone_ph"></div>'
-            + '<p class="form-disclaimer" data-i18n-html="form_disclaimer_html">Devam ederek <a href="/kullanim-kosullari/">Kullanım Koşulları</a>, <a href="/gizlilik/">Gizlilik ve KVKK</a> ve <a href="/cerez-politikasi/">Çerez Politikası</a>\'nı kabul etmiş olursunuz.</p>'
+            + '<div id="demo-kvkk-slot"></div>'
             + '<div class="form-actions"><button type="button" class="btn-back" id="btn-back" data-i18n="form_back">Geri</button><button type="button" class="btn-confirm" id="btn-confirm" data-i18n="form_confirm">Onayla</button></div>'
             + '</div></div></div></div></div>'
             + '<div id="live-demo-modal" class="live-demo-modal"><div class="live-demo-overlay" data-close-live-demo></div><div class="live-demo-content">'
@@ -62,6 +62,10 @@
             + '<div class="live-demo-ended-actions"><a href="#" class="btn btn-primary" data-open-demo data-close-live-demo data-i18n="live_demo_ended_cta">Görüşme Ayarla</a><button type="button" class="btn btn-outline" id="live-demo-restart-btn" data-i18n="live_demo_restart">Tekrar dinle</button></div>'
             + '</div></div></div>';
         document.body.insertAdjacentHTML('beforeend', html);
+        var demoSlot = document.getElementById('demo-kvkk-slot');
+        if (demoSlot && window.AspaloLegalConsent) {
+            demoSlot.innerHTML = window.AspaloLegalConsent.buildConsentHtml('demo');
+        }
     }
 
     injectChrome();
@@ -1313,6 +1317,11 @@
         if (!form) return;
         var status = document.getElementById('partner-form-status');
         var btn = document.getElementById('partner-form-submit');
+        var slot = document.getElementById('partner-kvkk-slot');
+        if (slot && window.AspaloLegalConsent && !slot.getAttribute('data-ready')) {
+            slot.innerHTML = window.AspaloLegalConsent.buildConsentHtml('partner');
+            slot.setAttribute('data-ready', '1');
+        }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var name = (document.getElementById('partner-name') || {}).value || '';
@@ -1345,6 +1354,9 @@
                 }
                 return;
             }
+            if (window.AspaloLegalConsent && !window.AspaloLegalConsent.validateNotice('partner')) {
+                return;
+            }
             var company = ((document.getElementById('partner-company') || {}).value || '').trim();
             var trackEl = document.getElementById('partner-type');
             var track = trackEl ? trackEl.value : '';
@@ -1358,6 +1370,13 @@
             fd.append('message', message);
             fd.append('source', 'partnership');
             fd.append('_subject', t('partner_form_subject') + name);
+            if (window.AspaloLegalConsent) {
+                window.AspaloLegalConsent.appendConsentFields(fd, 'partner', {
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
+            }
             if (btn) {
                 btn.disabled = true;
                 btn.textContent = t('form_sending');
@@ -1374,6 +1393,7 @@
                     status.textContent = t('partner_form_ok');
                 }
                 form.reset();
+                if (window.AspaloLegalConsent) window.AspaloLegalConsent.resetConsent('partner');
             }).catch(function () {
                 if (status) {
                     status.hidden = false;

@@ -13,8 +13,11 @@ Aspalo hiçbir çağrıyı cevapsız bırakmaz: mesai dışı, meşgul veya yoğ
 - [Planlar](https://aspalo.com/planlar/): Basic, Growth ve Pro aylık yazılım abonelikleri.
 - [Partnerlik](https://aspalo.com/partnerlik/): Ajans ve entegratör programı.
 - [S.S.S.](https://aspalo.com/sss/): Sık sorulan sorular.
-- [Gizlilik ve KVKK](https://aspalo.com/gizlilik/): Gizlilik metni (hazırlanıyor).
-- [Çerez Politikası](https://aspalo.com/cerez-politikasi/): Çerez envanteri.
+- [Kurumsal Genel Aydınlatma Metni](https://aspalo.com/kvkk/aydinlatma-metni/): KVKK aydınlatma metni.
+- [İletişim Formu Aydınlatma Metni](https://aspalo.com/kvkk/iletisim-formu-aydinlatma-metni/): Form aydınlatması.
+- [Veri Sorumlusuna Başvuru Formu](https://aspalo.com/kvkk/basvuru-formu/): Yazdırılabilir KVKK başvuru formu.
+- [Ticari Elektronik İleti Açık Rıza Metni](https://aspalo.com/kvkk/ticari-elektronik-ileti-acik-riza-metni/): Ticari ileti açık rızası.
+- [Çerez Politikası](https://aspalo.com/cerez-politikasi/): ASP-CP-01, Versiyon 02.
 - [Kullanım Koşulları](https://aspalo.com/kullanim-kosullari/): Abonelik koşulları (hazırlanıyor).
 - [Künye](https://aspalo.com/kunye/): İletişim ve künye.
 
@@ -30,5 +33,5 @@ Aspalo hiçbir çağrıyı cevapsız bırakmaz: mesai dışı, meşgul veya yoğ
 ## İletişim
 
 - E-posta: info@aspalo.com
-- Telefon: +90 507 142 41 55
+- Telefon: +90 850 242 32 50
 - Web: https://aspalo.com/

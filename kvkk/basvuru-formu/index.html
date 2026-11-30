@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Veri Sorumlusuna Başvuru Formu | Aspalo</title>
+    <meta name="description" content="Aspalo Veri Sorumlusuna Başvuru Formu aydınlatma metni ve yazdırılabilir başvuru formu.">
+    <link rel="canonical" href="https://aspalo.com/kvkk/basvuru-formu/">
+    <meta name="google-site-verification" content="6UgWYDBV1gXdVULSXW21lrwCUzWpkBqR0yslk6e2N4I" />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/fonts/inter.css">
+    <link rel="stylesheet" href="/styles.css?v=site40">
+    <link rel="stylesheet" href="/site.css?v=site61">
+    <style>
+        .product-hero h1 { max-width: none; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.15; }
+        .legal-lang-note { font-size: 0.86rem; color: var(--ink-faint); margin: 0 0 24px; }
+        html[lang="en"] .legal-lang-note[hidden] { display: block; }
+        .legal-doc h3 { margin: 26px 0 8px; font-size: 1.05rem; color: var(--ink); }
+        .legal-doc ul.legal-plain { list-style: none; padding-left: 0; }
+        .legal-doc ul.legal-plain li { margin: 4px 0; }
+        .legal-doc .legal-table td, .legal-doc .legal-table th { color: var(--ink-soft); }
+        .legal-doc .legal-table th { color: var(--ink); }
+        .legal-doc .legal-table td p { margin: 0; font-size: inherit; }
+        .legal-toolbar { display: flex; justify-content: flex-end; margin: 0 0 20px; }
+        .legal-print-btn {
+            appearance: none; cursor: pointer;
+            font: inherit; font-weight: 600; font-size: 0.92rem;
+            padding: 10px 18px; border-radius: 999px;
+            background: var(--ink-deep); color: var(--on-dark);
+            border: 1px solid var(--ink-deep);
+        }
+        .legal-print-btn:hover { opacity: 0.88; }
+        .legal-print .form-title { margin: 40px 0 0; text-align: center; }
+        .legal-print .form-title p { margin: 0; font-weight: 700; color: var(--ink); }
+        .legal-print .fill-table td { height: 2.6em; }
+        .legal-print .fill-table td:first-child { width: 38%; font-weight: 600; color: var(--ink); }
+        .legal-print .fill-box { min-height: 220px; border: 1px solid var(--ink-soft); border-radius: 4px; margin: 8px 0 24px; }
+        .legal-print .checkbox-list { list-style: none; padding-left: 0; columns: 2; column-gap: 32px; }
+        .legal-print .checkbox-list li { break-inside: avoid; margin: 4px 0; }
+        .legal-print .sign-block { margin-top: 24px; }
+        .legal-print .sign-block p { margin: 18px 0; }
+        .legal-print .sign-line { display: inline-block; min-width: 260px; border-bottom: 1px solid var(--ink-soft); height: 1.2em; vertical-align: bottom; }
+        @media (max-width: 640px) { .legal-print .checkbox-list { columns: 1; } }
+        @media print {
+            @page { size: A4; margin: 16mm; }
+            body > * { display: none !important; }
+            body > header.product-hero, body > section.legal-page { display: block !important; }
+            html, body { background: #fff !important; overflow: visible !important; }
+            .product-hero { background: none !important; color: #000 !important; padding: 0 0 8mm !important; overflow: visible !important; }
+            .product-hero .eyebrow, .legal-toolbar, .legal-lang-note { display: none !important; }
+            .product-hero h1 { color: #000 !important; font-size: 16pt !important; margin: 0 !important; }
+            .legal-page { padding: 0 !important; background: #fff !important; }
+            .legal-doc { max-width: none !important; padding: 0 !important; }
+            .legal-doc p, .legal-doc li, .legal-doc td, .legal-doc th { color: #000 !important; font-size: 10pt !important; line-height: 1.4 !important; }
+            .legal-doc h2 { font-size: 12pt !important; color: #000 !important; margin: 14pt 0 6pt !important; break-after: avoid; }
+            .legal-doc a { color: #000 !important; text-decoration: none !important; }
+            .legal-table-wrap { border: 0 !important; overflow: visible !important; }
+            .legal-table { min-width: 0 !important; border: 1px solid #000 !important; }
+            .legal-table th, .legal-table td { border: 1px solid #000 !important; background: none !important; padding: 5pt 6pt !important; }
+            .legal-table tr, .legal-print .checkbox-list li { break-inside: avoid; }
+            .legal-print .fill-box { border-color: #000 !important; }
+            .legal-print .sign-line { border-color: #000 !important; }
+            .legal-print .form-title { break-before: page; margin-top: 0 !important; }
+        }
+    </style>
+</head>
+<body data-nav="kvkk" class="legal-print">
+    <script src="/chrome.js?v=site18"></script>
+
+    <header class="product-hero">
+        <div class="container">
+            <p class="eyebrow">Yasal</p>
+            <h1>VERİ SORUMLUSUNA BAŞVURU FORMU<br>AYDINLATMA METNİ</h1>
+        </div>
+    </header>
+
+    <section class="legal-page">
+        <div class="container legal-doc">
+            <p class="legal-lang-note" hidden data-legal-lang-note>This legal document is available in Turkish.</p>
+            <div class="legal-toolbar">
+                <button type="button" class="legal-print-btn" onclick="window.print()">Print / Save as PDF</button>
+            </div>
+
+            <p>İşbu Aydınlatma Metni, veri sorumlusu sıfatıyla hareket eden Aspalo Bilişim Teknolojileri Sanayi ve Ticaret Limited Şirketi  (“Aspalo”) tarafından, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 10. maddesi ile Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ çerçevesinde, kişisel verilerinizin işlenme amaçları, hukuki nedenleri, toplanma yöntemi, kimlere aktarılabileceği ve KVKK kapsamındaki haklarınız konularına ilişkin olarak sizleri bilgilendirmek amacıyla hazırlanmıştır.</p>
+            <p>Aşağıda yer alan “Veri Sorumlusuna Başvuru Formu” vasıtasıyla paylaşmış olduğunuz kimlik, iletişim ve diğer ( şirketle olan ilişkiniz ve şirketten talebiniz ) kişisel verileriniz, başvuru yaptığınız konu hakkında gerekli değerlendirmenin ve çalışmanın yapılabilmesi, ilgili iş süreçlerinin yürütülebilmesi ve konu hakkında sizinle iletişim kurulabilmesi amaçlarıyla işlenmektedir. Ayrıca işbu form ile paylaştığınız bilgiler üzerinde mutlak bir kontrolümüz bulunmamaktadır. Bilmemizi istemediğiniz kişisel verilerinizi ve özel nitelikli kişisel verilerinizi şirketimizle paylaşmamanızı tavsiye ederiz.</p>
+            <p>Söz konusu kişisel veriler, KVKK’nın 5. maddesinde yer alan “veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için veri işlemenin zorunlu olması ve bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması” hukuki sebeplerine dayanılarak, formda bizlere ileteceğiniz özel nitelikli kişisel veriniz ise KVKK’nın 6. Maddesinde yer alan “bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması” hukuki sebebine dayanılarak otomatik olan veya otomatik olmayan yollarla işlenmektedir ve sadece hukuki uyuşmazlıklarda ilgili yargı mercileriyle paylaşılacaktır.</p>
+            <p>Kanunun ilgili kişinin haklarını düzenleyen 11. Maddesi kapsamındaki taleplerinizi, “Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğe” göre, aşağıda yer alan form vasıtası ile formda yer alan iletişim kanallarımıza yapabilirsiniz.</p>
+            <div class="form-title">
+                <p>ASPALO</p>
+                <p>VERİ SORUMLUSUNA BAŞVURU FORMU</p>
+            </div>
+            <h2>Genel Açıklamalar</h2>
+            <p>6698 Sayılı Kişisel Verilerin Korunması Kanunu’nda (“KVKK”) ilgili kişi olarak tanımlanan kişisel veri sahiplerine (“Başvuru Sahibi”) KVKK’nın 11. maddesi uyarınca kişisel verilerinin işlenmesine ilişkin taleplerde bulunma hakkı tanınmıştır.</p>
+            <p>Başvuru formu, Aspalo Bilişim Teknolojileri Sanayi ve Ticaret Limited Şirketi (“Aspalo”) ile olan ilişkinizi tespit ederek varsa, Aspalo tarafından işlenen kişisel verilerinizin eksiksiz olarak belirlenerek, ilgili başvurunuza doğru ve kanuni süresinde cevap verilebilmesi için hazırlanmıştır. Kişisel verilerinizin güvenliğinin sağlanması ve hukuka aykırı veri aktarımının önlenmesi amacıyla, kimlik ve yetki tespiti için Aspalo tarafından ek bilgiler istenebilir. Başvuru Sahibi tarafından belirtilen bilgilerin doğru ve/veya güncel olmaması ya da taleplerin yetkisiz olması halinde, bu hususa ilişkin sorumluluk Başvuru Sahibi’nindir.</p>
+            <p>Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’in 7. maddesi uyarınca Başvuru Sahibi’nin başvurusuna yazılı olarak cevap verilecekse, on sayfaya kadar ücret alınmaz. On sayfanın üzerindeki her sayfa için 1 Türk Lirası işlem ücreti alınabilir. Başvuruya cevabın CD, flash bellek gibi bir kayıt ortamında verilmesi halinde kayıt ortamının maliyeti kadar ücret talep edilebilir.</p>
+            <h2>KVKK’nın 11. Maddesi Çerçevesinde Başvuru Hakkının Kapsamı</h2>
+            <p>Başvuru Sahibi, Aspalo’ya başvurarak aşağıda yer alan konularda talepte bulunabilir:</p>
+            <ul class="legal-plain">
+                <li>1) Kişisel verilerinin işlenip işlenmediğini öğrenme,</li>
+                <li>2) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme,</li>
+                <li>3) Kişisel verilerinin işlenme amacı ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+                <li>4) Kişisel verilerinin yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri öğrenme,</li>
+                <li>5) Kişisel verilerinin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme ve bu kapsamda yapılan işlemin kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+                <li>6) KVKK ve ilgili diğer kanun hükümlerine uygun olarak işlenmiş olmasına rağmen, işlenmesini gerektiren sebeplerin ortadan kalkması hâlinde kişisel verilerinin silinmesini, yok edilmesini veya anonim hale getirilmesini isteme ve bu kapsamda yapılan işlemin kişisel verilerinin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+                <li>7) İşlenen verilerinin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhine bir sonucun ortaya çıkmasına itiraz etme,</li>
+                <li>8) Kişisel verilerinin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme.</li>
+            </ul>
+            <h2>Başvuru Yöntemi</h2>
+            <p>KVKK’nın 13. maddesinin birinci fıkrası uyarınca; bu haklara ilişkin olarak yapılacak başvuruların yazılı ve imzalı olarak veya Kişisel Verilerin Korunması Kurulu (“Kurul”) tarafından belirlenen diğer yöntemlerle tarafımıza iletilmesi gerekmektedir.</p>
+            <p>Bu çerçevede yazılı olarak yapılacak başvurular, işbu formun çıktısı alınarak;</p>
+            <ul>
+                <li>Başvuru Sahibinin şahsen elden başvurusu ile,</li>
+                <li>Noter vasıtasıyla,</li>
+                <li>Kayıtlı elektronik posta (KEP) adresi, güvenli elektronik imza, mobil imza ile veya</li>
+                <li>Başvuru Sahibinin tarafımıza daha önce bildirdiği ve sistemimizde kayıtlı bulunan elektronik posta adresinden göndereceği e-posta ile tarafımıza iletilebilecektir.</li>
+            </ul>
+            <p>Aşağıda, yazılı başvuruların ne şekilde tarafımıza ulaştırılacağına ilişkin yazılı başvuru kanalları özelinde bilgiler verilmektedir.</p>
+            <div class="legal-table-wrap">
+                <table class="legal-table">
+                    <thead>
+                        <tr><th>Başvuru Yöntemi</th><th>Başvuru Gönderiminde Belirtilecek Bilgi</th><th>Başvurunun Yapılacağı Adres</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Şahsen Başvuru (Başvuru sahibinin bizzat gelerek kimliğini tevsik edici belge ile başvurması)</td><td>Zarfın üzerine “Kişisel Verilerin Korunması Kanunu Kapsamında Bilgi Talebi” yazılacaktır.</td><td>Soğuksu Mahallesi, 310 Sk., No:6 K:4 D:10 Muratpaşa/Antalya</td></tr>
+                        <tr><td>Noter vasıtasıyla tebligat</td><td>Tebligat zarfına “Kişisel Verilerin Korunması Kanunu Kapsamında Bilgi Talebi” yazılacaktır.</td><td>Soğuksu Mahallesi, 310 Sk., No:6 K:4 D:10 Muratpaşa/Antalya</td></tr>
+                        <tr><td>Mobil İmza ya da E-posta İle Başvuru (İlgili kişi tarafından veri sorumlusuna daha önce bildirilen ve veri sorumlusunun sisteminde kayıtlı bulunan elektronik posta adresini kullanmak suretiyle)</td><td>E-Posta’nın konu kısmına “Kişisel Verilerin Korunması Kanunu Bilgi Talebi” yazılacaktır.</td><td><a href="mailto:info@aspalo.com">info@aspalo.com</a></td></tr>
+                        <tr><td>KEP ile Başvuru (Güvenli elektronik imza veya mobil imza ile kayıtlı elektronik posta (KEP) adresi üzerinden)</td><td>KEP iletisinin konu kısmına “Kişisel Verilerin Korunması Kanunu Bilgi Talebi” yazılacaktır.</td><td>aspalo@hs01.kep.tr</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Aspalo, Başvuru Sahibi tarafından e-posta yolu ile yapılacak başvurularda Başvuru Sahibinin kimliğini doğrulamak için ek bilgiler talep edebilecek, gerekli önlemleri alabilecektir.</p>
+            <p>Tarafımıza iletilmiş olan başvurularınız KVKK’nın 13. maddesinin ikinci fıkrası gereğince, talebin niteliğine göre talebinizin tebliği veya ulaştığı tarihten itibaren otuz gün içinde yazılı veya elektronik ortamda cevap verilecektir.</p>
+            <h2>Kimlik ve İletişim Bilgileriniz</h2>
+            <h3>Başvuru Sahibi İletişim Bilgileri</h3>
+            <div class="legal-table-wrap">
+                <table class="legal-table fill-table">
+                    <tbody>
+                        <tr><td>Ad</td><td>&nbsp;</td></tr>
+                        <tr><td>Soyad</td><td>&nbsp;</td></tr>
+                        <tr><td>T.C Kimlik No / Pasaport No (yabancı ise)</td><td>&nbsp;</td></tr>
+                        <tr><td>Telefon</td><td>&nbsp;</td></tr>
+                        <tr><td>E-Posta</td><td>&nbsp;</td></tr>
+                        <tr><td>İkamet veya İşyeri Adresi</td><td style="height: 6em;">&nbsp;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>B. Lütfen Aspalo Bilişim Teknolojileri Sanayi ve Ticaret Limited Şirketi ile olan ilişkinizi belirtiniz.<br>
+            (Ziyaretçi, Ürün veya Hizmet Alan Kişi, İş ortağı çalışan, çalışan adayı, eski çalışan, üçüncü taraf firma çalışanı, hissedar gibi)</p>
+            <ul class="checkbox-list">
+                <li>☐ Ziyaretçi</li>
+                <li>☐ Ürün veya Hizmet Alan Kişi</li>
+                <li>☐ Potansiyel Ürün veya Hizmet Alıcısı</li>
+                <li>☐ Tedarikçi Çalışanı</li>
+                <li>☐ Tedarikçi Yetkilisi</li>
+                <li>☐ Habere Konu Kişi</li>
+                <li>☐ Sınav Adayı</li>
+                <li>☐ Denek</li>
+                <li>☐ Hissedar/Ortak</li>
+                <li>☐ Çalışan</li>
+                <li>☐ Çalışan Adayı</li>
+                <li>☐ Stajyer</li>
+                <li>☐ Veli / Vasi / Temsilci</li>
+                <li>☐ Diğer   ……………………………………………</li>
+            </ul>
+            <p>Şirketimiz içerisinde iletişimde olduğunuz;</p>
+            <div class="legal-table-wrap">
+                <table class="legal-table fill-table">
+                    <tbody>
+                        <tr><td>Birim:</td><td>&nbsp;</td></tr>
+                        <tr><td>Konu:</td><td>&nbsp;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Talep Konusu</h2>
+            <p>Lütfen KVKK kapsamındaki talebinizi aşağıda detaylı olarak belirtiniz.</p>
+            <div class="fill-box" aria-label="Talep konusu yazım alanı"></div>
+            <div class="sign-block">
+                <p><strong>Başvuru Sahibi</strong></p>
+                <p>Ad / Soyad: <span class="sign-line"></span></p>
+                <p>İmza (yazılı başvuru ise) <span class="sign-line"></span></p>
+            </div>
+        </div>
+    </section>
+
+    <div data-site-footer></div>
+    <script src="/i18n.js?v=site54"></script>
+    <script src="/legal-consent.js?v=site1"></script>
+    <script src="/cookies.js?v=site3"></script>
+    <script src="/script.js?v=site10"></script>
+    <script src="/site.js?v=site49"></script>
+    <script src="/widget.js?v=site10"></script>
+</body>
+</html>
