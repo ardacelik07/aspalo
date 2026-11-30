@@ -138,7 +138,7 @@ Ticaret Sicil No
 Adres
 Soğuksu Mahallesi, 310 Sk., No:6 K:4 D:10 Muratpaşa/Antalya
 Telefon
-+90 850 242 32 50
++90 850 242 96 49
 E-posta
 info@aspalo.com
 KEP Adresi
